@@ -3,7 +3,7 @@
 | Field | Nilai |
 |---|---|
 | **Spec ID** | `SPEC-002` |
-| **Status** | `Draft` |
+| **Status** | `Done` |
 | **PRD Reference** | `PRD.md` — Bagian `F2` (Manajemen Akun Multi-Platform & Dana Disisihkan) |
 | **Owner Module** | `src/modules/accounts` |
 | **Dependencies** | `SPEC-001` |
@@ -206,8 +206,8 @@ export interface SpendGuardrailResult {
 
 ## 8. Implementation Checklist (Inside-Out)
 
-- [ ] **Phase A — Domain & Unit Tests:** Types, `safeToSpend.ts`, repository ports, & unit tests lulus 100%.
-- [ ] **Phase B — Infrastructure:** `FirestoreAccountRepository`, `FirestoreEarmarkRepository` (`runTransaction`), mapper, DI registration, & update `firestore.rules`.
-- [ ] **Phase C — Application:** `useAccountStore` + eventBus cleanup + integration tests lulus.
-- [ ] **Phase D — Presentation:** `AccountsView`, `AccountCard`, `AccountFormDialog`, `EarmarkFormDialog` + validasi Zod.
-- [ ] **Phase E — Verification:** Semua AC terpenuhi, kepatuhan `ARCHITECTURE.md` terverifikasi, status Spec -> `Done`.
+- [x] **Phase A — Domain & Unit Tests:** Types, `safeToSpend.ts`, repository ports, & unit tests lulus 100%.
+- [x] **Phase B — Infrastructure:** `FirestoreAccountRepository`, `FirestoreEarmarkRepository` (`runTransaction`), mapper, DI registration, & update `firestore.rules`.
+- [x] **Phase C — Application:** `useAccountStore` + eventBus cleanup + integration tests lulus.
+- [x] **Phase D — Presentation:** `AccountsView`, `AccountCard`, `AccountFormDialog`, `EarmarkFormDialog` + validasi Zod.
+- [x] **Phase E — Verification:** Semua AC terpenuhi, kepatuhan `ARCHITECTURE.md` terverifikasi, status Spec -> `Done`.

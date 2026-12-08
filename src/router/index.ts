@@ -50,13 +50,8 @@ export const routes: RouteRecordRaw[] = [
       {
         path: 'accounts',
         name: 'accounts',
-        component: () => import('@/shared/components/layout/ModulePlaceholderView.vue'),
+        component: () => import('@/modules/accounts/presentation/AccountsView.vue'),
         meta: { requiresAuth: true, title: 'Akun & Sisihan' },
-        props: {
-          title: 'Akun & Dana Disisihkan',
-          subtitle: 'Kelola dompet bank, e-wallet, tunai, dan pisahkan dana sisihan Anda.',
-          specId: 'SPEC-002',
-        },
       },
       {
         path: 'budgets',

@@ -37,15 +37,34 @@ service cloud.firestore {
           && request.resource.data.type in ['bank', 'ewallet', 'cash', 'savings']
           && request.resource.data.balance is number
           && request.resource.data.earmarkedTotal is number
-          && request.resource.data.earmarkedTotal >= 0;
+          && request.resource.data.earmarkedTotal >= 0
+          && (!('isArchived' in request.resource.data) || request.resource.data.isArchived is bool)
+          && (!('color' in request.resource.data) || request.resource.data.color is string)
+          && (!('icon' in request.resource.data) || request.resource.data.icon is string);
         allow delete: if isOwner(userId);
       }
 
-      // Future subcollections (earmarks, transactions, budgets, goals)
-      // strictly isolated to owner; finer schema validation added in SPEC-002..005.
+      // Earmarks / Dana Disisihkan (SPEC-002)
+      match /earmarks/{earmarkId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.accountId is string
+          && request.resource.data.accountId.size() > 0
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.amount is number
+          && request.resource.data.amount > 0
+          && (!('targetAmount' in request.resource.data)
+            || (request.resource.data.targetAmount is number && request.resource.data.targetAmount > 0))
+          && (!('notes' in request.resource.data) || request.resource.data.notes is string);
+        allow delete: if isOwner(userId);
+      }
+
+      // Future subcollections (transactions, budgets, goals)
+      // strictly isolated to owner; finer schema validation added in SPEC-003..005.
       match /{subcollection}/{docId} {
         allow read, write: if isOwner(userId)
-          && subcollection in ['earmarks', 'transactions', 'budgets', 'goals'];
+          && subcollection in ['transactions', 'budgets', 'goals'];
       }
     }
 

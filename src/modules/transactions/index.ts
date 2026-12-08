@@ -6,6 +6,7 @@ export type {
   RecordTransactionOutcome,
 } from './application/useRecordTransaction'
 export { default as QuickAddTransactionDialog } from './presentation/QuickAddTransactionDialog.vue'
+export { resolveCategoryIcon } from './presentation/categoryIcons'
 export {
   computeBalanceDeltas,
   computeEffectiveOutflowOnAccount,

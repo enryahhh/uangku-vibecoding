@@ -51,13 +51,8 @@ export const routes: RouteRecordRaw[] = [
       {
         path: 'budgets',
         name: 'budgets',
-        component: () => import('@/shared/components/layout/ModulePlaceholderView.vue'),
+        component: () => import('@/modules/budgets/presentation/BudgetsView.vue'),
         meta: { requiresAuth: true, title: 'Budget' },
-        props: {
-          title: 'Budget Bulanan',
-          subtitle: 'Atur batas anggaran tiap kategori dan pantau sisa harian secara real-time.',
-          specId: 'SPEC-004',
-        },
       },
       {
         path: 'goals',

@@ -3,7 +3,7 @@
 | Field | Nilai |
 |---|---|
 | **Spec ID** | `SPEC-004` |
-| **Status** | `Draft` |
+| **Status** | `Done` |
 | **PRD Reference** | `PRD.md` — Bagian `F4` (Budgeting Bulanan) |
 | **Owner Module** | `src/modules/budgets` |
 | **Dependencies** | `SPEC-001`, `SPEC-003` |
@@ -187,8 +187,8 @@ export interface MonthlyBudgetOverview {
 
 ## 8. Implementation Checklist (Inside-Out)
 
-- [ ] **Phase A — Domain & Unit Tests:** Types, `budgetCalculator.ts`, `IBudgetRepository`, & unit tests lulus 100%.
-- [ ] **Phase B — Infrastructure:** `FirestoreBudgetRepository` (deterministic ID + `writeBatch` copy), mapper, DI binding.
-- [ ] **Phase C — Application:** `useBudgetStore` + integrasi read-only `useTransactionStore` + integration tests lulus.
-- [ ] **Phase D — Presentation:** `BudgetsView`, `BudgetSummaryCard`, `BudgetProgressCard`, `BudgetFormDialog`.
-- [ ] **Phase E — Verification:** Semua AC terpenuhi, status Spec -> `Done`.
+- [x] **Phase A — Domain & Unit Tests:** Types, `budgetCalculator.ts`, `IBudgetRepository`, & unit tests lulus 100%.
+- [x] **Phase B — Infrastructure:** `FirestoreBudgetRepository` (deterministic ID + `writeBatch` copy), mapper, DI binding.
+- [x] **Phase C — Application:** `useBudgetStore` + integrasi read-only `useTransactionStore` + integration tests lulus.
+- [x] **Phase D — Presentation:** `BudgetsView`, `BudgetSummaryCard`, `BudgetProgressCard`, `BudgetFormDialog`.
+- [x] **Phase E — Verification:** Semua AC terpenuhi, status Spec -> `Done`.

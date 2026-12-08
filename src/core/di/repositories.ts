@@ -12,6 +12,8 @@ import type {
 } from '@/modules/accounts/domain/account.repository'
 import { FirestoreAccountRepository } from '@/modules/accounts/infrastructure/FirestoreAccountRepository'
 import { FirestoreEarmarkRepository } from '@/modules/accounts/infrastructure/FirestoreEarmarkRepository'
+import type { IBudgetRepository } from '@/modules/budgets/domain/budget.repository'
+import { FirestoreBudgetRepository } from '@/modules/budgets/infrastructure/FirestoreBudgetRepository'
 import type {
   ICategoryRepository,
   ITransactionRepository,
@@ -26,6 +28,7 @@ export interface RepositoryRegistry {
   earmarkRepository: IEarmarkRepository
   transactionRepository: ITransactionRepository
   categoryRepository: ICategoryRepository
+  budgetRepository: IBudgetRepository
 }
 
 let customRegistry: Partial<RepositoryRegistry> = {}
@@ -40,6 +43,7 @@ function getDefaultRegistry(): RepositoryRegistry {
       earmarkRepository: new FirestoreEarmarkRepository(),
       transactionRepository: new FirestoreTransactionRepository(),
       categoryRepository: new FirestoreCategoryRepository(),
+      budgetRepository: new FirestoreBudgetRepository(),
     }
   }
   return defaultRegistry
@@ -67,6 +71,10 @@ export function getTransactionRepository(): ITransactionRepository {
 
 export function getCategoryRepository(): ICategoryRepository {
   return customRegistry.categoryRepository ?? getDefaultRegistry().categoryRepository
+}
+
+export function getBudgetRepository(): IBudgetRepository {
+  return customRegistry.budgetRepository ?? getDefaultRegistry().budgetRepository
 }
 
 /**

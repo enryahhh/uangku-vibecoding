@@ -60,11 +60,38 @@ service cloud.firestore {
         allow delete: if isOwner(userId);
       }
 
-      // Future subcollections (transactions, budgets, goals)
-      // strictly isolated to owner; finer schema validation added in SPEC-003..005.
+      // Transactions / Cashflow (SPEC-003)
+      match /transactions/{transactionId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.type in ['income', 'expense', 'transfer']
+          && request.resource.data.amount is number
+          && request.resource.data.amount > 0
+          && request.resource.data.accountId is string
+          && request.resource.data.accountId.size() > 0
+          && request.resource.data.adminFee is number
+          && request.resource.data.adminFee >= 0
+          && request.resource.data.monthKey is string
+          && request.resource.data.monthKey.matches('^[0-9]{4}-[0-9]{2}$')
+          && request.resource.data.note is string
+          && request.resource.data.breachedEarmark is bool
+          && (
+            (request.resource.data.type == 'transfer'
+              && request.resource.data.toAccountId is string
+              && request.resource.data.toAccountId.size() > 0
+              && request.resource.data.toAccountId != request.resource.data.accountId)
+            || (request.resource.data.type in ['income', 'expense']
+              && request.resource.data.categoryId is string
+              && request.resource.data.categoryId.size() > 0)
+          );
+        allow delete: if isOwner(userId);
+      }
+
+      // Future subcollections (budgets, goals)
+      // strictly isolated to owner; finer schema validation added in SPEC-004..005.
       match /{subcollection}/{docId} {
         allow read, write: if isOwner(userId)
-          && subcollection in ['transactions', 'budgets', 'goals'];
+          && subcollection in ['budgets', 'goals'];
       }
     }
 

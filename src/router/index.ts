@@ -39,13 +39,8 @@ export const routes: RouteRecordRaw[] = [
       {
         path: 'transactions',
         name: 'transactions',
-        component: () => import('@/shared/components/layout/ModulePlaceholderView.vue'),
+        component: () => import('@/modules/transactions/presentation/TransactionsView.vue'),
         meta: { requiresAuth: true, title: 'Transaksi' },
-        props: {
-          title: 'Transaksi & Cashflow',
-          subtitle: 'Catat pemasukan, pengeluaran, dan transfer lintas akun secara cepat.',
-          specId: 'SPEC-003',
-        },
       },
       {
         path: 'accounts',

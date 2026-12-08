@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import { LogOut, Wallet } from 'lucide-vue-next'
+import { useAccountStore } from '@/modules/accounts'
 import { useAuthStore } from '@/modules/auth'
+import { QuickAddTransactionDialog, useTransactionStore } from '@/modules/transactions'
 import { Avatar, AvatarFallback } from '@/shared/components/ui/avatar'
 import {
   DropdownMenu,
@@ -19,6 +21,8 @@ import MobileBottomNav from './MobileBottomNav.vue'
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
+const accountStore = useAccountStore()
+const transactionStore = useTransactionStore()
 const toast = useToast()
 
 const activeRouteName = computed(() => String(route.name ?? 'dashboard'))
@@ -33,11 +37,25 @@ const userInitials = computed(() => {
   return name.slice(0, 2).toUpperCase()
 })
 
+function ensureCoreSubscriptions(uid: string | null): void {
+  if (!uid) return
+  accountStore.subscribe(uid)
+  transactionStore.subscribe(uid)
+}
+
+onMounted(() => {
+  ensureCoreSubscriptions(authStore.uid)
+})
+
+watch(
+  () => authStore.uid,
+  (uid) => {
+    ensureCoreSubscriptions(uid)
+  },
+)
+
 function handleQuickAdd(): void {
-  toast.info(
-    'Catat Transaksi segera hadir',
-    'Form Quick-Add transaksi akan aktif pada implementasi SPEC-003.',
-  )
+  transactionStore.openQuickAdd()
 }
 
 async function handleLogout(): Promise<void> {
@@ -121,5 +139,8 @@ async function handleLogout(): Promise<void> {
 
     <!-- Mobile Fixed Bottom Navigation + FAB -->
     <MobileBottomNav :active-route-name="activeRouteName" @quick-add="handleQuickAdd" />
+
+    <!-- Global Quick-Add Transaction Modal (accessible from any page) -->
+    <QuickAddTransactionDialog />
   </div>
 </template>

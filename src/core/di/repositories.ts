@@ -12,12 +12,20 @@ import type {
 } from '@/modules/accounts/domain/account.repository'
 import { FirestoreAccountRepository } from '@/modules/accounts/infrastructure/FirestoreAccountRepository'
 import { FirestoreEarmarkRepository } from '@/modules/accounts/infrastructure/FirestoreEarmarkRepository'
+import type {
+  ICategoryRepository,
+  ITransactionRepository,
+} from '@/modules/transactions/domain/transaction.repository'
+import { FirestoreCategoryRepository } from '@/modules/transactions/infrastructure/FirestoreCategoryRepository'
+import { FirestoreTransactionRepository } from '@/modules/transactions/infrastructure/FirestoreTransactionRepository'
 
 export interface RepositoryRegistry {
   authRepository: IAuthRepository
   onboardingSeeder: IOnboardingSeeder
   accountRepository: IAccountRepository
   earmarkRepository: IEarmarkRepository
+  transactionRepository: ITransactionRepository
+  categoryRepository: ICategoryRepository
 }
 
 let customRegistry: Partial<RepositoryRegistry> = {}
@@ -30,6 +38,8 @@ function getDefaultRegistry(): RepositoryRegistry {
       onboardingSeeder: new FirestoreOnboardingSeeder(),
       accountRepository: new FirestoreAccountRepository(),
       earmarkRepository: new FirestoreEarmarkRepository(),
+      transactionRepository: new FirestoreTransactionRepository(),
+      categoryRepository: new FirestoreCategoryRepository(),
     }
   }
   return defaultRegistry
@@ -49,6 +59,14 @@ export function getAccountRepository(): IAccountRepository {
 
 export function getEarmarkRepository(): IEarmarkRepository {
   return customRegistry.earmarkRepository ?? getDefaultRegistry().earmarkRepository
+}
+
+export function getTransactionRepository(): ITransactionRepository {
+  return customRegistry.transactionRepository ?? getDefaultRegistry().transactionRepository
+}
+
+export function getCategoryRepository(): ICategoryRepository {
+  return customRegistry.categoryRepository ?? getDefaultRegistry().categoryRepository
 }
 
 /**

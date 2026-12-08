@@ -3,7 +3,7 @@
 | Field | Nilai |
 |---|---|
 | **Spec ID** | `SPEC-003` |
-| **Status** | `Draft` |
+| **Status** | `Done` |
 | **PRD Reference** | `PRD.md` — Bagian `F3` (Pencatatan Cashflow) & Bagian `F2` (Safe-to-Spend Guardrail) |
 | **Owner Module** | `src/modules/transactions` |
 | **Dependencies** | `SPEC-001`, `SPEC-002` |
@@ -207,8 +207,8 @@ export interface CashflowBaseline {
 
 ## 8. Implementation Checklist (Inside-Out)
 
-- [ ] **Phase A — Domain & Unit Tests:** Types, `balanceDelta.ts`, `cashflowMetrics.ts`, repository ports, & unit tests lulus 100%.
-- [ ] **Phase B — Infrastructure:** `FirestoreTransactionRepository` (`runTransaction`), `FirestoreCategoryRepository`, index `firestore.indexes.json`, DI registration.
-- [ ] **Phase C — Application:** `useTransactionStore`, `useRecordTransaction` (guardrail orchestration), & integration tests lulus.
-- [ ] **Phase D — Presentation:** `QuickAddTransactionDialog`, `GuardrailConfirmDialog`, `TransactionsView`, filter bar, & wiring tombol `+ Catat` di `AppShell`.
-- [ ] **Phase E — Verification:** Semua AC terpenuhi, status Spec -> `Done`.
+- [x] **Phase A — Domain & Unit Tests:** Types, `balanceDelta.ts`, `cashflowMetrics.ts`, repository ports, & unit tests lulus 100%.
+- [x] **Phase B — Infrastructure:** `FirestoreTransactionRepository` (`runTransaction`), `FirestoreCategoryRepository`, index `firestore.indexes.json`, DI registration.
+- [x] **Phase C — Application:** `useTransactionStore`, `useRecordTransaction` (guardrail orchestration), & integration tests lulus.
+- [x] **Phase D — Presentation:** `QuickAddTransactionDialog`, `GuardrailConfirmDialog`, `TransactionsView`, filter bar, & wiring tombol `+ Catat` di `AppShell`.
+- [x] **Phase E — Verification:** Semua AC terpenuhi, status Spec -> `Done`.

@@ -28,13 +28,8 @@ export const routes: RouteRecordRaw[] = [
       {
         path: '',
         name: 'dashboard',
-        component: () => import('@/shared/components/layout/ModulePlaceholderView.vue'),
+        component: () => import('@/modules/dashboard/presentation/DashboardView.vue'),
         meta: { requiresAuth: true, title: 'Dashboard' },
-        props: {
-          title: 'Dashboard',
-          subtitle: 'Ringkasan Safe-to-Spend, arus kas bulan ini, dan target keuangan Anda.',
-          specId: 'SPEC-006',
-        },
       },
       {
         path: 'transactions',

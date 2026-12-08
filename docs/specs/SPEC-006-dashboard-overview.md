@@ -3,7 +3,7 @@
 | Field | Nilai |
 |---|---|
 | **Spec ID** | `SPEC-006` |
-| **Status** | `Draft` |
+| **Status** | `Done` |
 | **PRD Reference** | `PRD.md` — Bagian `F6` (Dashboard Ringkasan Eksekutif) |
 | **Owner Module** | `src/modules/dashboard` |
 | **Dependencies** | `SPEC-002`, `SPEC-003`, `SPEC-004`, `SPEC-005` |
@@ -171,7 +171,7 @@ export interface CategoryChartSlice {
 
 ## 8. Implementation Checklist (Inside-Out)
 
-- [ ] **Phase A — Domain & Unit Tests:** `dashboard.types.ts`, `dashboardAggregator.ts`, & unit tests lulus 100%.
-- [ ] **Phase B — Application:** `useDashboardSummary.ts` (pure read-only composition dari Public API 4 modul).
-- [ ] **Phase C — Presentation:** `DashboardView.vue` + 6 dumb cards + `ExpenseCategoryChart.vue` + privacy toggle + responsive Bento Grid.
-- [ ] **Phase D — Verification:** Semua AC terpenuhi, build produksi & `vitest run` lulus 100%, audit *High Cohesion & Loose Coupling* selesai, status Spec -> `Done`.
+- [x] **Phase A — Domain & Unit Tests:** `dashboard.types.ts`, `dashboardAggregator.ts`, & unit tests lulus 100%.
+- [x] **Phase B — Application:** `useDashboardSummary.ts` (pure read-only composition dari Public API 4 modul).
+- [x] **Phase C — Presentation:** `DashboardView.vue` + 6 dumb cards + `ExpenseCategoryChart.vue` + privacy toggle + responsive Bento Grid.
+- [x] **Phase D — Verification:** Semua AC terpenuhi, build produksi & `vitest run` lulus 100%, audit *High Cohesion & Loose Coupling* selesai, status Spec -> `Done`.

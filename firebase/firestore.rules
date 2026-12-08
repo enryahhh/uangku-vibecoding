@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Strict per-user tenant isolation under /users/{userId}
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && (!('currency' in request.resource.data) || request.resource.data.currency == 'IDR')
+        && (!('onboardingCompleted' in request.resource.data) || request.resource.data.onboardingCompleted is bool);
+      allow delete: if false;
+
+      // Default & custom categories
+      match /categories/{categoryId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.type in ['income', 'expense'];
+        allow delete: if isOwner(userId);
+      }
+
+      // Accounts (bank, ewallet, cash, savings)
+      match /accounts/{accountId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.type in ['bank', 'ewallet', 'cash', 'savings']
+          && request.resource.data.balance is number
+          && request.resource.data.earmarkedTotal is number
+          && request.resource.data.earmarkedTotal >= 0;
+        allow delete: if isOwner(userId);
+      }
+
+      // Future subcollections (earmarks, transactions, budgets, goals)
+      // strictly isolated to owner; finer schema validation added in SPEC-002..005.
+      match /{subcollection}/{docId} {
+        allow read, write: if isOwner(userId)
+          && subcollection in ['earmarks', 'transactions', 'budgets', 'goals'];
+      }
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

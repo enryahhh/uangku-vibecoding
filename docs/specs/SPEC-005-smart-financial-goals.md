@@ -3,7 +3,7 @@
 | Field | Nilai |
 |---|---|
 | **Spec ID** | `SPEC-005` |
-| **Status** | `Draft` |
+| **Status** | `Done` |
 | **PRD Reference** | `PRD.md` — Bagian `F5` (Smart Financial Goals & Cashflow Action Simulator) |
 | **Owner Module** | `src/modules/goals` |
 | **Dependencies** | `SPEC-001`, `SPEC-002`, `SPEC-003` |
@@ -242,8 +242,8 @@ export interface GoalSimulationResult {
 
 ## 8. Implementation Checklist (Inside-Out)
 
-- [ ] **Phase A — Domain & Unit Tests:** Types, `goalCalculator.ts`, `goalSimulator.ts`, `IGoalRepository`, & unit tests lulus 100%.
-- [ ] **Phase B — Infrastructure:** `FirestoreGoalRepository`, mapper, DI binding.
-- [ ] **Phase C — Application:** `useGoalStore`, `useGoalSimulator`, & integration tests lulus.
-- [ ] **Phase D — Presentation:** `GoalsView`, `GoalDetailView`, `GoalCard`, `ActionSimulatorPanel`, `GoalFormDialog`.
-- [ ] **Phase E — Verification:** Semua AC terpenuhi, status Spec -> `Done`.
+- [x] **Phase A — Domain & Unit Tests:** Types, `goalCalculator.ts`, `goalSimulator.ts`, `IGoalRepository`, & unit tests lulus 100%.
+- [x] **Phase B — Infrastructure:** `FirestoreGoalRepository`, mapper, DI binding.
+- [x] **Phase C — Application:** `useGoalStore`, `useGoalSimulator`, & integration tests lulus.
+- [x] **Phase D — Presentation:** `GoalsView`, `GoalDetailView`, `GoalCard`, `ActionSimulatorPanel`, `GoalFormDialog`.
+- [x] **Phase E — Verification:** Semua AC terpenuhi, status Spec -> `Done`.

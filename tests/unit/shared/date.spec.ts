@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  addDays,
   diffCalendarDays,
   getDaysInMonth,
   getRemainingDaysInMonth,
@@ -64,6 +65,38 @@ describe('date utilities (pure, deterministic)', () => {
       expect(diffCalendarDays(new Date(2024, 1, 28), new Date(2024, 2, 1))).toBe(2)
       expect(diffCalendarDays(new Date(2026, 1, 28), new Date(2026, 2, 1))).toBe(1)
       expect(diffCalendarDays(new Date(2026, 11, 31), new Date(2027, 0, 1))).toBe(1)
+    })
+  })
+
+  describe('addDays', () => {
+    it('adds positive, zero, and negative days without mutating input Date', () => {
+      const base = new Date(2026, 11, 8, 15, 30, 0)
+      const plusTen = addDays(base, 10)
+      const sameDay = addDays(base, 0)
+      const minusThree = addDays(base, -3)
+
+      expect(base.getDate()).toBe(8)
+      expect(plusTen.getFullYear()).toBe(2026)
+      expect(plusTen.getMonth()).toBe(11)
+      expect(plusTen.getDate()).toBe(18)
+      expect(sameDay.getDate()).toBe(8)
+      expect(sameDay.getHours()).toBe(0)
+      expect(minusThree.getDate()).toBe(5)
+    })
+
+    it('handles month, year, leap-year rollovers and non-finite day counts safely', () => {
+      const leapRoll = addDays(new Date(2024, 1, 28), 2)
+      expect(leapRoll.getFullYear()).toBe(2024)
+      expect(leapRoll.getMonth()).toBe(2)
+      expect(leapRoll.getDate()).toBe(1)
+
+      const yearRoll = addDays(new Date(2026, 11, 30), 5)
+      expect(yearRoll.getFullYear()).toBe(2027)
+      expect(yearRoll.getMonth()).toBe(0)
+      expect(yearRoll.getDate()).toBe(4)
+
+      const nanRoll = addDays(new Date(2026, 5, 15), Number.NaN)
+      expect(nanRoll.getDate()).toBe(15)
     })
   })
 })

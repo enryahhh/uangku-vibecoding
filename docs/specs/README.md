@@ -14,7 +14,7 @@ Dokumen ini adalah peta pemecahan fitur dari [PRD.md](../PRD.md) menjadi dokumen
 | [`SPEC-002`](./SPEC-002-accounts-and-earmarks.md) | Multi-Account & Dana Disisihkan (*Earmarks* & *Safe-to-Spend*) | F2 | `accounts` | `SPEC-001` | `Done` |
 | [`SPEC-003`](./SPEC-003-transactions-cashflow.md) | Cashflow Multi-Platform (Income, Expense, Transfer) & Guardrail | F3, F2 | `transactions` | `SPEC-002` | `Done` |
 | [`SPEC-004`](./SPEC-004-monthly-budgeting.md) | Monthly Category Budgeting & Copy Budget | F4 | `budgets` | `SPEC-003` | `Done` |
-| [`SPEC-005`](./SPEC-005-smart-financial-goals.md) | Smart Financial Goals & Cashflow Action Simulator | F5 | `goals` | `SPEC-002`, `SPEC-003` | `Draft` |
+| [`SPEC-005`](./SPEC-005-smart-financial-goals.md) | Smart Financial Goals & Cashflow Action Simulator | F5 | `goals` | `SPEC-002`, `SPEC-003` | `Done` |
 | [`SPEC-006`](./SPEC-006-dashboard-overview.md) | Executive Dashboard & Visualisasi Ringkasan | F6 | `dashboard` | `SPEC-002`, `SPEC-003`, `SPEC-004`, `SPEC-005` | `Draft` |
 
 ---

@@ -25,7 +25,13 @@ const accountStore = useAccountStore()
 const transactionStore = useTransactionStore()
 const toast = useToast()
 
-const activeRouteName = computed(() => String(route.name ?? 'dashboard'))
+const activeRouteName = computed(() => {
+  const name = String(route.name ?? 'dashboard')
+  if (name === 'goal-detail') {
+    return 'goals'
+  }
+  return name
+})
 const pageTitle = computed(() => route.meta.title ?? 'UangKu')
 
 const userInitials = computed(() => {

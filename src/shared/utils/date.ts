@@ -42,3 +42,12 @@ export function diffCalendarDays(fromDate: Date, toDate: Date): number {
   const toUtc = Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate())
   return Math.round((toUtc - fromUtc) / MS_PER_DAY)
 }
+
+/**
+ * Returns a new local Date at midnight shifted by `days` calendar days from `baseDate`.
+ * Immune to mutating the input Date and handles month/year/leap-year rollovers cleanly.
+ */
+export function addDays(baseDate: Date, days: number): Date {
+  const normalizedDays = Number.isFinite(days) ? Math.round(days) : 0
+  return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + normalizedDays)
+}

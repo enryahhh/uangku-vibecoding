@@ -100,11 +100,26 @@ service cloud.firestore {
         allow delete: if isOwner(userId);
       }
 
-      // Future subcollections (goals)
-      // strictly isolated to owner; finer schema validation added in SPEC-005.
-      match /{subcollection}/{docId} {
-        allow read, write: if isOwner(userId)
-          && subcollection in ['goals'];
+      // Financial Goals (SPEC-005)
+      match /goals/{goalId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.targetAmount is number
+          && request.resource.data.targetAmount > 0
+          && request.resource.data.manualSavedAmount is number
+          && request.resource.data.manualSavedAmount >= 0
+          && request.resource.data.linkedEarmarkIds is list
+          && request.resource.data.targetDate is timestamp
+          && request.resource.data.status in ['active', 'completed', 'paused']
+          && (!('customDailyExpenseCap' in request.resource.data)
+            || (request.resource.data.customDailyExpenseCap is number
+              && request.resource.data.customDailyExpenseCap >= 0))
+          && (!('customDailyIncomeTarget' in request.resource.data)
+            || (request.resource.data.customDailyIncomeTarget is number
+              && request.resource.data.customDailyIncomeTarget >= 0));
+        allow delete: if isOwner(userId);
       }
     }
 

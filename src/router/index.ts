@@ -57,13 +57,14 @@ export const routes: RouteRecordRaw[] = [
       {
         path: 'goals',
         name: 'goals',
-        component: () => import('@/shared/components/layout/ModulePlaceholderView.vue'),
+        component: () => import('@/modules/goals/presentation/GoalsView.vue'),
         meta: { requiresAuth: true, title: 'Goals' },
-        props: {
-          title: 'Smart Financial Goals',
-          subtitle: 'Susun target keuangan dan simulasi strategi harian berbasis arus kas aktual.',
-          specId: 'SPEC-005',
-        },
+      },
+      {
+        path: 'goals/:id',
+        name: 'goal-detail',
+        component: () => import('@/modules/goals/presentation/GoalDetailView.vue'),
+        meta: { requiresAuth: true, title: 'Detail Goal' },
       },
     ],
   },
